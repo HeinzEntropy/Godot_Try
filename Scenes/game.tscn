@@ -1,0 +1,139 @@
+[gd_scene format=3 uid="uid://bv1twxk7chwli"]
+
+[ext_resource type="Script" uid="uid://bt3gka5npm4ar" path="res://Scripts/game_manager.gd" id="1_3dryh"]
+[ext_resource type="Texture2D" uid="uid://dt8qwag4uywit" path="res://AssetBundle/Sprites/ForestBackground.png" id="1_ebmjs"]
+[ext_resource type="PackedScene" uid="uid://bbn1018kevc5c" path="res://Scenes/player.tscn" id="2_qxrlw"]
+[ext_resource type="PackedScene" uid="uid://b4whwo0whg1hv" path="res://Scenes/slime.tscn" id="3_wrm1d"]
+[ext_resource type="FontFile" uid="uid://b6w3n0hk7imw2" path="res://AssetBundle/Uranus_Pixel_11Px.ttf" id="5_wowpa"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_qxrlw"]
+normal = Vector2(8.940697e-08, -1)
+distance = -1.0
+
+[node name="Game" type="Node2D" unique_id=2000225662 node_paths=PackedStringArray("spawn_timer", "score_label", "game_over_label")]
+y_sort_enabled = true
+script = ExtResource("1_3dryh")
+slime_scene = ExtResource("3_wrm1d")
+spawn_timer = NodePath("Timer")
+score_label = NodePath("CanvasLayer/ScoreLabel")
+game_over_label = NodePath("CanvasLayer/GameOverLabel")
+
+[node name="BackGround1" type="Sprite2D" parent="." unique_id=555810132]
+z_index = -1
+y_sort_enabled = true
+position = Vector2(-120, 0)
+texture = ExtResource("1_ebmjs")
+metadata/_edit_lock_ = true
+
+[node name="BackGround2" type="Sprite2D" parent="." unique_id=1450233304]
+z_index = -1
+y_sort_enabled = true
+position = Vector2(120, 0)
+texture = ExtResource("1_ebmjs")
+metadata/_edit_lock_ = true
+
+[node name="slime" parent="." unique_id=2010175781 instance=ExtResource("3_wrm1d")]
+y_sort_enabled = true
+position = Vector2(236, -125)
+
+[node name="Player" parent="." unique_id=1166708525 instance=ExtResource("2_qxrlw")]
+y_sort_enabled = true
+position = Vector2(16, -47)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=850530867]
+zoom = Vector2(2.395, 2.395)
+metadata/_edit_lock_ = true
+
+[node name="Boundary" type="Node2D" parent="." unique_id=628057446]
+metadata/_edit_lock_ = true
+
+[node name="UnderWall" type="StaticBody2D" parent="Boundary" unique_id=999079549]
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundary/UnderWall" unique_id=731485582]
+position = Vector2(0, 137)
+shape = SubResource("WorldBoundaryShape2D_qxrlw")
+metadata/_edit_lock_ = true
+
+[node name="LeftWall" type="StaticBody2D" parent="Boundary" unique_id=1417475766]
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundary/LeftWall" unique_id=1836219944]
+position = Vector2(-239, 1)
+rotation = 1.5707964
+shape = SubResource("WorldBoundaryShape2D_qxrlw")
+metadata/_edit_lock_ = true
+
+[node name="RightWall" type="StaticBody2D" parent="Boundary" unique_id=2113997281]
+position = Vector2(-2, -1)
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundary/RightWall" unique_id=1768035749]
+position = Vector2(241, 0)
+rotation = -1.5707964
+shape = SubResource("WorldBoundaryShape2D_qxrlw")
+metadata/_edit_lock_ = true
+
+[node name="UpWall" type="StaticBody2D" parent="Boundary" unique_id=357154236]
+position = Vector2(0, 1)
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundary/UpWall" unique_id=423663400]
+position = Vector2(0, -135)
+rotation = -3.1415927
+shape = SubResource("WorldBoundaryShape2D_qxrlw")
+metadata/_edit_lock_ = true
+
+[node name="Timer" type="Timer" parent="." unique_id=164286274]
+wait_time = 3.0
+autostart = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=354609010]
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer" unique_id=2115435465]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("5_wowpa")
+theme_override_font_sizes/font_size = 48
+text = "Score: 0"
+
+[node name="GameOverLabel" type="Label" parent="CanvasLayer" unique_id=1536931682]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -114.5
+offset_top = -24.5
+offset_right = 114.5
+offset_bottom = 24.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0.27869934, 0.5582575, 0.55120623, 1)
+theme_override_constants/outline_size = 60
+theme_override_fonts/font = ExtResource("5_wowpa")
+theme_override_font_sizes/font_size = 120
+text = "Game Over!"
+
+[node name="AuthorLabel" type="Label" parent="CanvasLayer/GameOverLabel" unique_id=1491417225]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -518.0
+offset_top = 60.0
+offset_right = 57.0
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0.27869934, 0.5582575, 0.55120623, 1)
+theme_override_constants/outline_size = 60
+theme_override_fonts/font = ExtResource("5_wowpa")
+theme_override_font_sizes/font_size = 60
+text = "ZXT"
+horizontal_alignment = 1
+
+[connection signal="timeout" from="Timer" to="." method="_spawn_slime"]
